@@ -1,4 +1,4 @@
-Q1
+-- Q1
 CREATE TABLE departments(
 department_id  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 name VARCHAR(20) NOT NULL,
@@ -6,11 +6,11 @@ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 update_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-Q2
+-- Q2
 ALTER TABLE people ADD department_id INT UNSIGNED AFTER email;
 
-Q3
-departments
+-- Q3
+-- departments
 INSERT INTO departments(name)
 VALUES
 ('営業'),
@@ -19,7 +19,7 @@ VALUES
 ('人事'),
 ('情報システム');
 
-people
+-- people
 INSERT INTO people(name, email, department_id, age, gender)
 VALUES
 ('加藤太郎', 'kato@gizumo.jp', 1, 25, 1),
@@ -33,7 +33,7 @@ VALUES
 ('尾崎真里', 'ozaki@gizumo.jp', 4, 27, 2),
 ('藤井健', 'fujii@gizumo.jp', 5, 63, 1);
 
-reports
+-- reports
 INSERT INTO reports(person_id, content)
 VALUES
 (10, '新機能の実装を進めて動作確認まで完了した'),
@@ -47,7 +47,7 @@ VALUES
 (9, '見積書を作成し顧客へ送付して対応を進めた'),
 (13, 'コードレビューを行い品質向上に努めた');
 
-Q4
+-- Q4
 SELECT * FROM people WHERE department_id IS NULL;
 UPDATE people SET department_id = 2 WHERE person_id = 1;
 UPDATE people SET department_id = 4 WHERE person_id = 2;
@@ -55,22 +55,22 @@ UPDATE people SET department_id = 1 WHERE person_id = 3;
 UPDATE people SET department_id = 5 WHERE person_id = 4;
 UPDATE people SET department_id = 3 WHERE person_id = 6;
 
-Q5
+-- Q5
 SELECT * FROM people WHERE gender = 1 ORDER BY age DESC;
 
-Q6
+-- Q6
 peopleというテーブルから営業のレコードを作成日順に名前、メールアドレス、年齢のカラムのみで取得するためのSQL文
 
-Q7
+-- Q7
 SELECT name, FROM people WHERE age < 30 AND gender = 2 OR age BETWEEN 40 AND 49 AND gender = 1;
 
-Q8
+-- Q8
 SELECT * FROM people WHERE department_id = 1 ORDER BY age ASC;
 
-Q9
+-- Q9
 SELECT AVG(age) AS average_age FROM people WHERE gender = 2 AND department_id = 2;
 
-Q10 
+-- Q10 
 SELECT people.name, departments.name, reports.content
 FROM people INNER JOIN reports ON people.person_id = reports.person_id 
 INNER JOIN departments ON people.department_id = departments.department_id;
@@ -87,7 +87,7 @@ SELECT p.name, d.name, r.content
 FROM people p JOIN reports r USING (person_id)
 JOIN departments d USING (department_id);
 
-Q11
+-- Q11
 SELECT p.name 
 FROM people p LEFT OUTER JOIN reports r USING (person_id)
 WHERE content IS NULL;
